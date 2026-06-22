@@ -17,8 +17,8 @@ const terrenos = [
     valor: 'Gs. 50.000.000',
     planes: [
       { cuotas: '130 cuotas', monto: 'Gs. 990.000' },
-      { cuotas: '36 cuotas', monto: 'Gs. 1.757.900' },
       { cuotas: '24 cuotas', monto: 'Gs. 2.401.000' },
+      { cuotas: '36 cuotas', monto: 'Gs. 1.757.900' },
     ],
   },
   {
@@ -26,16 +26,17 @@ const terrenos = [
     destacado: true,
     planes: [
       { cuotas: '130 cuotas', monto: 'Gs. 1.100.000' },
-      { cuotas: '36 cuotas', monto: 'Gs. 1.933.700' },
       { cuotas: '24 cuotas', monto: 'Gs. 2.640.800' },
+      { cuotas: '36 cuotas', monto: 'Gs. 1.933.700' },
     ],
   },
   {
     valor: 'Gs. 60.000.000',
     planes: [
-      { cuotas: '12 cuotas', monto: 'Gs. 5.000.000' },
-      { cuotas: '36 cuotas', monto: 'Gs. 2.109.500' },
+      { cuotas: '130 cuotas', monto: 'Gs. 1.210.000' },
+      { cuotas: '12 cuotas', monto: 'Gs. 5.000.000', sinInteres: true },
       { cuotas: '24 cuotas', monto: 'Gs. 2.880.800' },
+      { cuotas: '36 cuotas', monto: 'Gs. 2.109.500' },
     ],
   },
 ]
@@ -159,13 +160,18 @@ const terrenos = [
               </p>
               <p class={`text-2xl font-extrabold ${t.destacado ? 'text-white' : 'text-white'}`}>{t.valor}</p>
             </div>
-            <div class="flex flex-col gap-3 flex-1">
+            <div class={`flex flex-col flex-1 divide-y ${t.destacado ? 'divide-green-400/40' : 'divide-green-700/50'}`}>
               {t.planes.map((p) => (
-                <div class={`rounded-xl px-4 py-3 ${t.destacado ? 'bg-green-600/50' : 'bg-green-800/60'}`}>
-                  <p class={`text-xs font-medium mb-0.5 ${t.destacado ? 'text-green-100' : 'text-green-400'}`}>{p.cuotas}</p>
-                  <p class="text-white font-bold text-lg leading-tight">
-                    {p.monto}<span class={`text-sm font-normal ml-1 ${t.destacado ? 'text-green-100' : 'text-green-300'}`}>/mes</span>
-                  </p>
+                <div class="flex items-center justify-between py-2.5 gap-2">
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <span class={`text-sm font-medium ${t.destacado ? 'text-green-100' : 'text-green-300'}`}>{p.cuotas}</span>
+                    {p.sinInteres && (
+                      <span class="text-[10px] font-bold bg-white text-green-700 px-1.5 py-0.5 rounded-full leading-none">sin interés</span>
+                    )}
+                  </div>
+                  <span class="text-white font-bold text-sm text-right">
+                    {p.monto}<span class={`text-xs font-normal ml-0.5 ${t.destacado ? 'text-green-100' : 'text-green-400'}`}>/mes</span>
+                  </span>
                 </div>
               ))}
             </div>
